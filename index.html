@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pacto Diabólico - Assine Seu Contrato</title>
+    <style>
+        :root {
+            --vermelho: #8B0000;
+            --vermelho-claro: #FF2400;
+            --preto: #0D0208;
+            --dourado: #FFD700;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Times New Roman', serif;
+        }
+        
+        body {
+            background-color: var(--preto);
+            color: #ccc;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(139, 0, 0, 0.2) 0%, transparent 20%),
+                radial-gradient(circle at 80% 70%, rgba(139, 0, 0, 0.2) 0%, transparent 20%),
+                url('https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/f33ec4fd-f5ab-4fac-95b7-0cf21bea16ca.png');
+            background-size: cover;
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        
+        h1 {
+            color: var(--vermelho-claro);
+            font-size: 3rem;
+            text-shadow: 0 0 10px var(--vermelho);
+            margin-bottom: 1rem;
+            letter-spacing: 3px;
+        }
+        
+        .logo {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto;
+            background-color: var(--preto);
+            border: 3px solid var(--vermelho);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 20px var(--vermelho);
+        }
+        
+        .logo img {
+            width: 80%;
+            height: 80%;
+            object-fit: contain;
+        }
+        
+        .pentagram {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/82e0e6f8-08ee-48d9-83fc-f427fd77fd49.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            filter: drop-shadow(0 0 5px var(--vermelho-claro));
+            animation: pulse 5s infinite alternate;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+        
+        .contract-container {
+            background-color: rgba(13, 2, 8, 0.9);
+            border: 1px solid var(--vermelho);
+            padding: 2rem;
+            box-shadow: 0 0 15px var(--vermelho);
+            position: relative;
+        }
+        
+        .contract-container::before, .contract-container::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            border: 2px solid var(--dourado);
+        }
+        
+        .contract-container::before {
+            top: -10px;
+            left: -10px;
+            border-right: none;
+            border-bottom: none;
+        }
+        
+        .contract-container::after {
+            bottom: -10px;
+            right: -10px;
+            border-left: none;
+            border-top: none;
+        }
+        
+        h2 {
+            color: var(--dourado);
+            text-align: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .contract-text {
+            height: 300px;
+            overflow-y: scroll;
+            padding: 1rem;
+            margin-bottom: 2rem;
+            border: 1px solid #333;
+            background-color: rgba(20, 20, 20, 0.7);
+            line-height: 1.6;
+            font-size: 0.9rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--vermelho-claro);
+        }
+        
+        input, textarea, select {
+            width: 100%;
+            padding: 0.8rem;
+            background-color: #111;
+            border: 1px solid #333;
+            color: #ccc;
+        }
+        
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--vermelho-claro);
+        }
+        
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            margin: 1.5rem 0;
+        }
+        
+        .checkbox-group input {
+            width: auto;
+            margin-right: 10px;
+        }
+        
+        .signature-pad {
+            border: 1px dashed #333;
+            height: 100px;
+            background-color: #111;
+            margin: 1rem 0;
+            position: relative;
+            cursor: crosshair;
+        }
+        
+        .signature-pad::after {
+            content: 'Assine aqui';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #333;
+            font-style: italic;
+        }
+        
+        .signature-pad.active::after {
+            display: none;
+        }
+        
+        button {
+            background-color: var(--vermelho);
+            color: #111;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: block;
+            margin: 2rem auto 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        button:hover {
+            background-color: var(--vermelho-claro);
+            box-shadow: 0 0 15px var(--vermelho);
+        }
+        
+        button::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                to bottom right,
+                transparent 45%,
+                rgba(255, 255, 255, 0.3) 50%,
+                transparent 55%
+            );
+            transform: rotate(30deg);
+            transition: all 0.5s;
+            opacity: 0;
+        }
+        
+        button:hover::after {
+            opacity: 1;
+            top: -30%;
+            left: -30%;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background-color: var(--preto);
+            border: 3px solid var(--vermelho);
+            padding: 3rem;
+            max-width: 600px;
+            text-align: center;
+            position: relative;
+            animation: modalAppear 0.5s;
+            box-shadow: 0 0 30px var(--vermelho);
+        }
+        
+        @keyframes modalAppear {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        
+        .modal h2 {
+            color: var(--vermelho-claro);
+            margin-bottom: 1.5rem;
+            font-size: 2.5rem;
+        }
+        
+        .modal p {
+            margin-bottom: 2rem;
+            font-size: 1.2rem;
+            line-height: 1.6;
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: none;
+            border: none;
+            color: #ccc;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        .burn-animation {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent 70%, rgba(255, 36, 0, 0.3) 100%);
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 1s;
+        }
+        
+        .contract-container:hover .burn-animation {
+            opacity: 1;
+        }
+        
+        .flames {
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            height: 50px;
+            background-image: url('https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/87ab7c5e-8a06-4066-98ac-cad1df4bf734.png');
+            background-size: contain;
+            background-repeat: repeat-x;
+            opacity: 0.5;
+            animation: flicker 1s infinite alternate;
+        }
+        
+        @keyframes flicker {
+            0%, 100% { opacity: 0.3; }
+            25%, 75% { opacity: 0.5; }
+            50% { opacity: 0.7; }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .contract-container {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="pentagram" alt="Pentagrama infernal com símbolos ocultistas em vermelho brilhante"></div>
+            </div>
+            <h1>PACTO DIABÓLICO</h1>
+        </header>
+        
+        <div class="contract-container">
+            <div class="burn-animation"></div>
+            
+            <h2>CONTRATO DE ALMA</h2>
+            
+            <div class="contract-text">
+                <p>EU, abaixo assinado, de pleno e livre arbítrio, declaro aceitar e concordar sem reservas com os seguintes termos e condições para a celebração do presente PACTO DIABÓLICO:</p>
+                
+                <ol>
+                    <li>Cedo irrevogavelmente a posse e domínio sobre minha alma ao SIGNATÁRIO INFERNAL descrito neste contrato.</li>
+                    <li>A cessão será perpétua e inalienável, com efeitos retroativos e prospectivos.</li>
+                    <li>Concordo em não tentar qualquer forma de resgate, exorcismo ou anulação deste contrato.</li>
+                    <li>Me comprometo a servir aos interesses demoníacos quando solicitado, sem questionamento.</li>
+                    <li>Renuncio expressamente a qualquer proteção divina ou intervenção celestial.</li>
+                    <li>Autorizo o uso de minha imagem, biografia e história pessoal para fins de propaganda infernal.</li>
+                    <li>Concordo com a cessão de parentes até a terceira geração para fins de pactos subsidiários.</li>
+                </ol>
+                
+                <p>O não cumprimento de quaisquer cláusulas acarretará em:</p>
+                <ul>
+                    <li>Castigos eternos incomensuráveis</li>
+                    <li>Multiplicação exponencial do sofrimento</li>
+                    <li>Revogação imediata de quaisquer benefícios obtidos</li>
+                    <li>Extensão do pacto a todos os descendentes em linha direta</li>
+                </ul>
+                
+                <p>Este contrato entra em vigor imediatamente após a assinatura e permanecerá válido POR TODA A ETERNIDADE.</p>
+                
+                <p>PARA MAIOR FIRMEZA, as partes assinam o presente instrumento em duas vias de igual teor, na presença de testemunhas infernais.</p>
+            </div>
+            
+            <div class="checkbox-group">
+                <input type="checkbox" id="terms" required>
+                <label for="terms">Li e concordo com os termos deste Pacto Diabólico, renunciando a qualquer direito de arrependimento ou rescisão.</label>
+            </div>
+            
+            <button id="signButton">ASSINAR PACTO</button>
+        </div>
+        
+        <div class="flames" alt="Chamas infernais dançantes em tons de vermelho e laranja"></div>
+    </div>
+    
+    <div class="modal" id="confirmationModal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">×</button>
+            <h2>PACTO ASSINADO!</h2>
+            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/649601e0-30c9-433e-8405-f829fd4a50e8.png" alt="Selo demoníaco vermelho confirmando o pacto com chamas ao redor" style="width: 100%; margin: 1rem 0;">
+            <p>Seu pacto foi registrado nos arquivos infernais. Não tente fugir - nós sabemos onde você mora.</p>
+            <p>Seus desejos serão concedidos de acordo com os termos contratados.</p>
+            <p>Agradecemos sua lealdade. Até breve... bem breve.</p>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const signButton = document.getElementById('signButton');
+            const confirmationModal = document.getElementById('confirmationModal');
+            const modalClose = document.getElementById('modalClose');
+            
+            // Sign button functionality
+            signButton.addEventListener('click', () => {
+                const terms = document.getElementById('terms').checked;
+                
+                if (!terms) {
+                    alert('Você deve aceitar os termos do pacto!');
+                    return;
+                }
+                
+                // Show modal confirmation
+                confirmationModal.style.display = 'flex';
+                
+                // Play sound effect would go here
+                // document.getElementById('soundEffect').play();
+                
+                // Change body background
+                document.body.style.backgroundImage = 
+                    'radial-gradient(circle at center, rgba(139, 0, 0, 0.8) 0%, rgba(13, 2, 8, 0.9) 70%), url("https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/64b2066f-460b-4af4-acc2-a434485c52e7.png")';
+                
+                // Add fire animation
+                const flames = document.createElement('div');
+                flames.style.position = 'fixed';
+                flames.style.bottom = '0';
+                flames.style.left = '0';
+                flames.style.width = '100%';
+                flames.style.height = '100px';
+                flames.style.backgroundImage = 'url("https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/bd1b968c-e79d-4a06-abdd-3fd5c5b6f809.png")';
+                flames.style.backgroundSize = 'contain';
+                flames.style.backgroundRepeat = 'repeat-x';
+                flames.style.opacity = '0.7';
+                flames.style.animation = 'flicker 0.5s infinite alternate';
+                flames.style.zIndex = '999';
+                document.body.appendChild(flames);
+            });
+            
+            // Modal close button
+            modalClose.addEventListener('click', () => {
+                confirmationModal.style.display = 'none';
+            });
+        });
+    </script>
+</body>
+</html>
+
